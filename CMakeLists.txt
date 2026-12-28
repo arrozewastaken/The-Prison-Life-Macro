@@ -225,6 +225,7 @@ if(WIN32)
 
         target_link_options(spencer_macro_utilities PRIVATE
             /SUBSYSTEM:WINDOWS
+            "/MANIFESTUAC:level='requireAdministrator' uiAccess='false'"
             "$<$<CONFIG:Debug>:/DEBUG>"
             "$<$<CONFIG:Release>:/OPT:REF>"
             "$<$<CONFIG:Release>:/OPT:ICF>"
