@@ -22,7 +22,7 @@ Thank you to Spencer's Macro, Klosai and AutoHotKey.
 
 See [the scripting guide](docs/lua_macro_scripting.md) for the script format and API.
 
-<img width="1200" alt="Spencer Macro Utilities macro interface" src="https://github.com/user-attachments/assets/428bc456-dfba-4fe7-8635-e7a2d3deab08" />
+<img width="1200" alt="Spencer Macro Utilities macro interface" src="https://github.com/arrozewastaken/The-Prison-Life-Macro/blob/2bac528b086ea8f570e140ae4c40994a8c428f09/TPMPREVIEW.png" />
 
 
 ## Team and credits (Spencers Macro)
