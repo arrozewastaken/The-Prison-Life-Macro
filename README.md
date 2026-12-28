@@ -1,10 +1,13 @@
 # Spencer Macro Utilities
 
 A fork of Spencer's Macro Utilities designed specifically for ROBLOX Prison Life. Contains the essential features and more such as AutoShoot.
+
 Thank you to Spencer's Macro, Klosai and AutoHotKey.
 
 > THIS REQUIRES AutoHotKey V2. Download it here: https://www.autohotkey.com/
+> 
 > Credit to Spencer's Macro: https://github.com/Spencer0187/Spencer-Macro-Utilities/
+> 
 > Credit to Pressure Jump v2 by Klosai: https://github.com/klosai/ahk-macros/
 
 ## Features
@@ -34,4 +37,5 @@ See [the scripting guide](docs/lua_macro_scripting.md) for the script format and
 
 SMU is licensed under the terms in [LICENSE](LICENSE).
 Third-party copyright and license information is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
 This fork was produced with the help of generative AI.
