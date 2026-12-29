@@ -39,3 +39,7 @@ SMU is licensed under the terms in [LICENSE](LICENSE).
 Third-party copyright and license information is in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 This fork was produced with the help of generative AI.
+
+Features such as AutoAim (Ai) and Player Highlighting via DepthMap are banned competitively. Remember Macros are against ROBLOX tos and use at your own caution. 
+
+This Macro does NOT inject any code into Roblox and is not an exploit, while some features may be considered cheating.
