@@ -22,6 +22,17 @@ Output:
 build/windows-local/Release/Spencer-Macro-Utilities.exe
 ```
 
+To create a versioned executable and portable ZIP (including the required
+`ahk` scripts), run this from the repository root in PowerShell:
+
+```powershell
+.\scripts\build_windows_zip.ps1
+```
+
+The outputs are written to `build/windows-local/package-output/`. The loose
+executable uses the adjacent `ahk/` folder; the ZIP contains both together.
+Pass `-Configuration Debug` to build a Debug package.
+
 Local Windows builds are intentionally unsigned. Official release builds are signed through SignPath in GitHub Actions.
 
 ## Linux

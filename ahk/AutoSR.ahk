@@ -14,6 +14,9 @@ SetKeyDelay -1, -1
 SetMouseDelay -1
 
 Ini := A_ScriptDir "\AutoSR.ini"
+parent := Integer(IniRead(Ini, "Settings", "Parent", 0))
+if parent
+    SetTimer(() => ProcessExist(parent) ? 0 : ExitApp(), 500)
 Current := ""
 D := Integer(IniRead(Ini, "Settings", "D", D))
 Hold := Integer(IniRead(Ini, "Settings", "Hold", Hold))
@@ -21,15 +24,33 @@ Gap := Integer(IniRead(Ini, "Settings", "Gap", Gap))
 Enabled := false   ; [ turns on, ] turns off
 Slots := Max(2, Min(9, Integer(IniRead(Ini, "Settings", "Slots", 2))))
 UseShift := IniRead(Ini, "Settings", "Shift", "1") = "1"
-CanRun := (*) => Enabled && WinActive("ahk_exe RobloxPlayerBeta.exe")
+; Optional per-slot timings; a slot without its own keeps the defaults above.
+SlotTap := [], SlotHold := [], SlotWait := []
+Loop 9 {
+    n := A_Index
+    SlotTap.Push(Integer(IniRead(Ini, "Settings", "S" n "D", D)))
+    SlotHold.Push(Integer(IniRead(Ini, "Settings", "S" n "Hold", n = 1 ? D : Hold)))
+    SlotWait.Push(Integer(IniRead(Ini, "Settings", "S" n "Wait", 0)))
+}
+#Include "GunSound.ahk"
+#Include "Chat.ahk"
+; Blank sound name means the gun sound is switched off.
+ShotSound := LoadSound("fire", IniRead(Ini, "Settings", "Sound", ""), Integer(IniRead(Ini, "Settings", "Volume", 50)))
+; 0 keeps the sound looping end to end; otherwise it plays every this many ms.
+Interval := Integer(IniRead(Ini, "Settings", "Interval", 0))
+if ShotSound && Interval > 0
+    ShotSound := RepeatSound(ShotSound, Interval)
+InGame := (*) => !Chatting && WinActive("ahk_exe RobloxPlayerBeta.exe")
+CanRun := (*) => Enabled && !Chatting && WinActive("ahk_exe RobloxPlayerBeta.exe")
 
 Current := GetKeyName(IniRead(Ini, "Settings", "Key", "LButton"))
 HotIf CanRun
 Hotkey "~*$" Current, Run_SR
-HotIfWinActive "ahk_exe RobloxPlayerBeta.exe"
+HotIf InGame
 Hotkey "~*$" GetKeyName(IniRead(Ini, "Settings", "On", "[")), (*) => SetEnabled(true)
 Hotkey "~*$" GetKeyName(IniRead(Ini, "Settings", "Off", "]")), (*) => SetEnabled(false)
 HotIf
+WatchChat(GetKeyName(IniRead(Ini, "Settings", "Chat", "")), StopGunSound)
 
 SetEnabled(state)
 {
@@ -40,28 +61,33 @@ Run_SR(*)
 {
     key := Current
     DllCall("winmm\timeBeginPeriod", "UInt", 1)   ; precise timing only while firing
-    while Enabled && GetKeyState(key, "P") && WinActive("ahk_exe RobloxPlayerBeta.exe")
+    PlayGunSound(ShotSound, true)        ; repeats until the key is released
+    while Enabled && !Chatting && GetKeyState(key, "P") && WinActive("ahk_exe RobloxPlayerBeta.exe")
     {
-        Tap("1")
-        Tap("LButton")       ; slot 1: instant click
-        Loop Slots - 1       ; slots 2 and up: hold fire
+        Loop Slots           ; by default slot 1 clicks and slots 2 and up hold fire
         {
-            Tap(A_Index + 1)
-            Tap("LButton", Hold)
+            Tap(String(A_Index), -1, SlotTap[A_Index])
+            Tap("LButton", SlotHold[A_Index], SlotTap[A_Index])
+            Sleep SlotWait[A_Index]
         }
-        if UseShift
+        ; Do not tap Shift if SmartSprint (or the user) is already holding it.
+        if UseShift && !GetKeyState("LShift")
             Tap("LShift")
         Sleep Gap
     }
+    StopGunSound()
     DllCall("winmm\timeEndPeriod", "UInt", 1)
 }
 
-Tap(key, time := -1)
+Tap(key, time := -1, rest := -1)
 {
+    if Chatting          ; never type into the chat box
+        return
     Send "{" key " down}"
-    Sleep time < 0 ? D : time
+    rest := rest < 0 ? D : rest
+    Sleep time < 0 ? rest : time
     Send "{" key " up}"
-    Sleep D
+    Sleep rest
 }
 
 

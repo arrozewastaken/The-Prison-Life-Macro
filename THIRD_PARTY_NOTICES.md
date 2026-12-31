@@ -3,6 +3,10 @@
 Spencer Macro Utilities includes the following open-source components. The
 project's own license is in `LICENSE`.
 
+## OpenCV 4.10.0 (VisualAssist.exe)
+
+Apache License 2.0, https://github.com/opencv/opencv. Includes zlib and libjpeg-turbo.
+
 ## SDL 3.4.4
 
 Copyright (C) 1997-2026 Sam Lantinga <slouken@libsdl.org>
@@ -149,3 +153,31 @@ Corresponding SMU source, including vendored build inputs and the exact
 dependency revisions used by each release, is available at:
 
 https://github.com/Spencer0187/Spencer-Macro-Utilities
+
+## ORBPLM Pressure Jump v3
+
+`ahk/PressureJump.ahk` adapts the Pressure Jump implementation supplied by
+ORBPLM. The original project is available at
+https://orbplm.pages.dev/ and its source repository is
+https://gitlab.com/tutotout01/orbitprisonlifemacro.
+
+Copyright (c) 2026 Jacob Boulanger (orbitthegreatest). Distributed under the
+MIT License:
+
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.

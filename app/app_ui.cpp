@@ -126,7 +126,7 @@ std::array<SectionConfig, section_amounts> SECTION_CONFIGS = {{
     {"Speedglitch", "Use COM offset to gain extreme midair speed."},
     {"Item Unequip COM Offset", "Create a COM offset by using an emote and unequipping an item."},
     {"Press a Button", "Press another key for a short moment."},
-    {"Cell Clip", "Enable shift lock, crouch under a part, swipe your head left to right, and press the binded key."},
+    {"Cell Clip", "Turn backwards onto a part while crouching, press the keybind to clip and wiggle through"},
     {"Walless LHJ", "Perform a lag high jump without using a wall."},
     {"Item Clip", "Clip through thin walls using item equip timing."},
     {"Laugh Clip", "Perform a laugh clip automatically."},
@@ -135,7 +135,7 @@ std::array<SectionConfig, section_amounts> SECTION_CONFIGS = {{
     {"Ledge Bounce", "Drop from a ledge and bounce back with timed camera movement."},
     {"Smart Bunnyhop", "Automatically bunnyhop while avoiding chat/input conflicts."},
     {"Floor Bounce", "Perform a high jump from flat ground."},
-    {"Lag Switch", "Use this feature to Bypass electric fence damage"}
+    {"Lag Switch", "Use this feature to Bypass electric fence damage. Warning: abuse may lead to a ban."}
 }};
 
 struct BindingState {
@@ -2271,7 +2271,7 @@ void RenderGlobalSettings(AppContext& context, ImVec2 displaySize)
 #endif
 
     ImGui::SameLine(ImGui::GetWindowWidth() - 130);
-    ImGui::Text("%s", "v1.1 (011)");
+    ImGui::Text("%s", "v1.3 (010)");
 
     ImGui::AlignTextToFramePadding();
     ImGui::TextWrapped("Roblox Sensitivity (0-4):");
@@ -2793,7 +2793,8 @@ void RenderSelectedSection(AppContext& context)
         return;
     }
 
-    if (selected_section >= 0) g_plScript = -1;
+    if (selected_section >= 0) g_plScript = g_plImport = -1;
+    if (g_plImport >= 0) { PlImportPanel(); return; }
     if (g_plScript >= 0) { PlPanel(); return; }
 
     if (selected_section < 0 || selected_section >= static_cast<int>(sections.size())) {

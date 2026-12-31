@@ -92,10 +92,10 @@ void TpmHeader(AppContext& context, ImVec2 displaySize) {
     RefreshProcessStatus(context);
     const Globals::Theme& t = GetCurrentTheme();
     ImGui::SetWindowFontScale(1.35f);
-    ImGui::TextUnformatted("The Prison Life Macro v1.1");
+    ImGui::TextUnformatted("The Prison Life Macro v1.3");
     ImGui::SetWindowFontScale(1.0f);
     ImGui::SameLine();
-    ImGui::TextColored(t.text_secondary, "build 011");
+    ImGui::TextColored(t.text_secondary, "build 010");
 
     ImGui::PushStyleColor(ImGuiCol_Button, macrotoggled ? ImVec4(0.12f,0.52f,0.28f,1) : ImVec4(0.62f,0.18f,0.18f,1));
     if (ImGui::Button(macrotoggled ? "TPM is ON" : "TPM is OFF", ImVec2(130, 0))) macrotoggled = !macrotoggled;
@@ -120,17 +120,26 @@ void TpmHeader(AppContext& context, ImVec2 displaySize) {
     }
 }
 
+void TpmAutoSave() {
+    // Save as soon as a tool is switched on or off, not only on exit.
+    static int last = -1;
+    const int now = section_toggles[15] | section_toggles[13] << 1 |
+        (!wallhop_instances.empty() && wallhop_instances[0].section_enabled) << 2 | macrotoggled << 3;
+    if (last >= 0 && now != last) SaveSharedProfilesNow();
+    last = now;
+}
+
 void TpmCards(float width) {
+    TpmAutoSave();
     const Globals::Theme& t = GetCurrentTheme();
     const float pad = 10.0f, w = width - ImGui::GetStyle().WindowPadding.x * 2;
-    for (int n = 0; n < 5; ++n) {
+    auto card = [&](int n) {
         const int section = n == 0 ? 15 : n == 1 ? 6 : n == 2 ? 13 : -1;
         const int script = n - 3;
         const char* title = section >= 0 ? sections[section].title.c_str() : g_pl[script].title;
         const char* desc = section >= 0 ? sections[section].description.c_str() : g_pl[script].desc;
-        bool on = section >= 0 ? section_toggles[section] : g_pl[script].enabled;
+        bool on = section >= 0 ? section_toggles[section] : g_pl[script].enabled && (script != 8 || PlCrouchReady());
         if (section == 6) on = !wallhop_instances.empty() && wallhop_instances[0].section_enabled;
-        if (section == 15) on = true;
         const bool selected = section >= 0 ? selected_section == section : g_plScript == script;
         const float textH = ImGui::CalcTextSize(desc, nullptr, false, w - pad * 2).y;
         const float h = textH + ImGui::GetTextLineHeight() + pad * 2 + 4;
@@ -140,17 +149,29 @@ void TpmCards(float width) {
             selected_section = section;
             g_plScript = script >= 0 ? script : -1;
             g_selected_imported_script = -1;
+            g_plImport = -1;
             g_plBinding = nullptr;
         }
         ImDrawList* d = ImGui::GetWindowDrawList();
         const ImVec4 fill = selected ? t.accent_primary : ImGui::IsItemHovered() ? t.bg_light : t.disabled_color;
         d->AddRectFilled(p, ImVec2(p.x + w, p.y + h), ImGui::ColorConvertFloat4ToU32(fill), 9.0f);
-        d->AddText(ImVec2(p.x + pad, p.y + pad), IM_COL32_WHITE, title);
+        d->AddText(ImVec2(p.x + pad, p.y + pad), ImGui::GetColorU32(ImVec4(1, 1, 1, 1)), title);
         const char* badge = on ? "ON" : "OFF";
         d->AddText(ImVec2(p.x + w - pad - ImGui::CalcTextSize(badge).x, p.y + pad),
             ImGui::ColorConvertFloat4ToU32(on ? t.success_color : t.text_secondary), badge);
         d->AddText(ImGui::GetFont(), ImGui::GetFontSize(), ImVec2(p.x + pad, p.y + pad + ImGui::GetTextLineHeight() + 4),
-            IM_COL32(215, 222, 235, 255), desc, nullptr, w - pad * 2);
+            ImGui::GetColorU32(ImVec4(0.84f, 0.87f, 0.92f, 1.0f)), desc, nullptr, w - pad * 2);
         ImGui::PopID();
-    }
+    };
+    for (int n = 0; n < 9; ++n) card(n);
+    PlImportCards(w);
+    ImGui::SeparatorText("Experimental / Unsupported");
+    card(9); // g_pl[6], Aim Assist
+    card(10); // g_pl[7], Visual Assist
+    const bool ready = PlCrouchReady();
+    ImGui::BeginDisabled(!ready);
+    card(11); // g_pl[8], Intelligent crouch
+    ImGui::EndDisabled();
+    if (!ready && ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
+        ImGui::SetTooltip("Turn on Smart Bunnyhop, Smart Sprint and Auto Shoot first.");
 }

@@ -5,7 +5,7 @@
 namespace smu::app {
 
 struct AppMainConfig {
-    const char* title = "The Prison Life Macro v1.1 (TPM build 011)";
+    const char* title = "The Prison Life Macro v1.3 (TPM build 010)";
     int defaultWidth = 1280;
     int defaultHeight = 800;
 };
